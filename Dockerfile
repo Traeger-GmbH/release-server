@@ -4,7 +4,7 @@
 # </copyright>
 #--------------------------------------------------------------------------------------------------
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS builder
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS builder
 
 WORKDIR /src
 
@@ -16,7 +16,7 @@ COPY ./sources/ReleaseServer/ReleaseServer.WebApi/ ./
 RUN dotnet publish -c Release --no-restore -o /output/ReleaseServer
 
 # The Debian based ASP.NET image contains ICU, which is required for the culture keys of the release notes
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 LABEL maintainer=info@traeger.de
 
 # Existing installations use volumes owned by root. Switching to the non-root "app" user of the base
